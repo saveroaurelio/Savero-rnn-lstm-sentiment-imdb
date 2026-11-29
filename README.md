@@ -1,6 +1,6 @@
 # Sentiment Analysis of Movie Reviews using RNN and LSTM
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](PASTE_YOUR_COLAB_LINK_HERE)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1y4FEuTYc_CTc5xEBNJVa12miBKROHomw)
 
 A comparison of **SimpleRNN** and **LSTM** for binary sentiment classification on the IMDB movie review dataset.
 
@@ -50,29 +50,27 @@ Training setup: Adam optimizer, binary cross-entropy loss, batch size 128, 5 epo
 
 ### Results
 
-> Fill in the numbers from your own notebook run.
 
 | Model | Test Accuracy | Test Loss |
 |---|---|---|
-| SimpleRNN | XX.XX% | X.XXXX |
-| LSTM | XX.XX% | X.XXXX |
+| SimpleRNN | 0.7630 |0.7698 |
+| LSTM | 0.8153 | 0.5430 |
 
 **LSTM classification report:**
 
 | Class | Precision | Recall | F1-score |
 |---|---|---|---|
-| Negative | X.XX | X.XX | X.XX |
-| Positive | X.XX | X.XX | X.XX |
+| Negative |  0.76 | 0.93 | 0.83 |
+| Positive |  0.91 | 0.70 | 0.79 |
 
 ### Analysis
 
-> Adjust this to match your actual results.
+Overall accuracy: 0.82 (macro-average F1 = 0.81) on 25,000 test samples.
 
-- LSTM is expected to reach higher and more stable validation accuracy than SimpleRNN. SimpleRNN often learns slowly or fluctuates because gradients vanish across 200 time steps.
-- The gap between training and validation accuracy shows how much the models overfit. Dropout reduces this, but both models can still overfit after a few epochs.
-- The confusion matrix shows whether errors are balanced between classes or biased toward one.
-- **Limitations:** the 200-token cut-off drops the end of long reviews, embeddings are learned from scratch, and only 5 epochs were used.
-- **Possible improvements:** Bidirectional LSTM, GRU, pretrained embeddings (GloVe), early stopping, or Transformer-based models such as BERT.
+- **LSTM outperforms SimpleRNN.** LSTM reached 81.53% test accuracy compared to 76.30% for SimpleRNN, a gain of about 5 percentage points. Its test loss is also lower (0.5430 vs 0.7698). This is consistent with theory: LSTM's gates and cell state help retain information across the 200-token sequences, while SimpleRNN suffers from vanishing gradients.
+- **The LSTM is biased toward the negative class.** Recall for Negative reviews is high (0.93) but only 0.70 for Positive reviews. Precision shows the opposite pattern (0.76 for Negative, 0.91 for Positive). In other words, the model tends to label reviews as negative, so about 30% of positive reviews are misclassified as negative. The confusion matrix shows the same imbalance.
+- **Limitations.** Reviews are truncated to 200 tokens, so sentiment expressed at the end of long reviews is lost. Embeddings are learned from scratch rather than pretrained, and training lasted only 5 epochs with a single run, so results may vary slightly between runs.
+- **Possible improvements:** Bidirectional LSTM, GRU, pretrained embeddings (GloVe), longer sequences, early stopping with tuned hyperparameters, or Transformer-based models such as BERT.
 
 ## 5. Coding
 
